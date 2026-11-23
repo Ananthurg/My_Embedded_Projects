@@ -964,12 +964,12 @@ LOAD D:/Abroad std/Homestudy/STM32CubeIDE/STM32CubeIDE_2.2.0/STM32CubeIDE/plugin
  .debug_line    0x00000fbd      0x593 ./Src/sysmem.o
  .debug_line    0x00001550       0x7b ./Startup/startup_stm32f407vgtx.o
 
-.debug_str      0x00000000     0x989a
- .debug_str     0x00000000     0x989a ./Src/main.o
-                               0x7895 (size before relaxing)
- .debug_str     0x0000989a     0x9a15 ./Src/syscalls.o
- .debug_str     0x0000989a     0x7711 ./Src/sysmem.o
- .debug_str     0x0000989a       0x86 ./Startup/startup_stm32f407vgtx.o
+.debug_str      0x00000000     0x98f6
+ .debug_str     0x00000000     0x98f6 ./Src/main.o
+                               0x78aa (size before relaxing)
+ .debug_str     0x000098f6     0x9a15 ./Src/syscalls.o
+ .debug_str     0x000098f6     0x7711 ./Src/sysmem.o
+ .debug_str     0x000098f6       0x86 ./Startup/startup_stm32f407vgtx.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Src/main.o

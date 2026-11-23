@@ -23,7 +23,7 @@
 
 
 
-#define RCCBASEADDR
+#define RCCBASEADDR				0x40023800U
 
 // Address of Bus Architecture.
 
@@ -89,7 +89,7 @@ typedef struct
 }GPIO_regDef_t;
 
 
-GPIO_regDef_t *pGPIOA = ((GPIO_regDef_t*)GPIOA_BASEADDR); /// i Have to initialize for every GPIOs
+
 
 
 /* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< Data structure for RCC Registers >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
@@ -139,6 +139,22 @@ typedef struct
 #define RCC  ((RCC_regDef_t*)RCC_BASEADDR)  // Typecasting with RCC base Address value
 
 
+
+//pheripheral Base address Type casted
+
+#define GPIOA 			((GPIO_regDef_t *)GPIOA_BASEADDR)
+#define GPIOB 			((GPIO_regDef_t *)GPIOB_BASEADDR)
+#define GPIOC 			((GPIO_regDef_t *)GPIOC_BASEADDR)
+#define GPIOD 			((GPIO_regDef_t *)GPIOD_BASEADDR)
+#define GPIOE 			((GPIO_regDef_t *)GPIOE_BASEADDR)
+#define GPIOF 			((GPIO_regDef_t *)GPIOF_BASEADDR)
+#define GPIOG 			((GPIO_regDef_t *)GPIOG_BASEADDR)
+#define GPIOH 			((GPIO_regDef_t *)GPIOH_BASEADDR)
+#define GPIOI 			((GPIO_regDef_t *)GPIOI_BASEADDR)
+#define GPIOJ 			((GPIO_regDef_t *)GPIOJ_BASEADDR)
+#define GPIOK 			((GPIO_regDef_t *)GPIOK_BASEADDR)
+
+
 /* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< Enabling clock for each peripherals >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 
 
@@ -154,6 +170,9 @@ typedef struct
 #define GPIOG_PCLCK_EN()	(RCC ->AHB1ENR |= (1<<6))
 #define GPIOH_PCLCK_EN()	(RCC ->AHB1ENR |= (1<<7))
 #define GPIOI_PCLCK_EN()	(RCC ->AHB1ENR |= (1<<8))
+#define GPIOJ_PCLCK_EN()	(RCC ->AHB1ENR |= (1<<9))
+#define GPIOK_PCLCK_EN()	(RCC ->AHB1ENR |= (1<<10))
+
 
 
 /* Clock Enable Macros for Enabling I2Cx
@@ -203,6 +222,8 @@ typedef struct
 #define GPIOG_PCLCK_DI()	(RCC ->AHB1ENR &= ~(1<<6))
 #define GPIOH_PCLCK_DI()	(RCC ->AHB1ENR &= ~(1<<7))
 #define GPIOI_PCLCK_DI()	(RCC ->AHB1ENR &= ~(1<<8))
+#define GPIOJ_PCLCK_DI()	(RCC ->AHB1ENR &= ~(1<<9))
+#define GPIOK_PCLCK_DI()	(RCC ->AHB1ENR &= ~(1<<10))
 
 
 /* Clock Disabling Macros for Disabling I2Cx
@@ -237,6 +258,20 @@ typedef struct
 
 #define SYSCFG_PCLK_DI()	(RCC ->APB2ENR &= ~(1<<14))
 
+/* Clock Reseting Macros for Reseting GPIOS
+ */
+
+#define GPIOA_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<0)); (RCC ->AHB1RSTR &= ~(1<<0));} while(0) // Do while Will Execute 1 time as the statement whole
+#define GPIOB_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<1)); (RCC ->AHB1RSTR &= ~(1<<1));} while(0)
+#define GPIOC_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<2)); (RCC ->AHB1RSTR &= ~(1<<2));} while(0)
+#define GPIOD_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<3)); (RCC ->AHB1RSTR &= ~(1<<3));} while(0)
+#define GPIOE_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<4)); (RCC ->AHB1RSTR &= ~(1<<4));} while(0)
+#define GPIOF_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<5)); (RCC ->AHB1RSTR &= ~(1<<5));} while(0)
+#define GPIOG_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<6)); (RCC ->AHB1RSTR &= ~(1<<6));} while(0)
+#define GPIOH_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<7)); (RCC ->AHB1RSTR &= ~(1<<7));} while(0)
+#define GPIOI_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<8)); (RCC ->AHB1RSTR &= ~(1<<8));} while(0)
+#define GPIOJ_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<9)); (RCC ->AHB1RSTR &= ~(1<<9));} while(0)
+#define GPIOK_RESET_REG() 	do{(RCC ->AHB1RSTR |= (1<<10)); (RCC ->AHB1RSTR &= ~(1<10));} while(0)
 
 
 

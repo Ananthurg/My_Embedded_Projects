@@ -41,13 +41,13 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  18 .debug_line   000015cb  00000000  00000000  00006c58  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_str    0000989a  00000000  00000000  00008223  2**0
+ 19 .debug_str    000098f6  00000000  00000000  00008223  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 20 .comment      00000043  00000000  00000000  00011abd  2**0
+ 20 .comment      00000043  00000000  00000000  00011b19  2**0
                   CONTENTS, READONLY
- 21 .debug_frame  000009d0  00000000  00000000  00011b00  2**2
+ 21 .debug_frame  000009d0  00000000  00000000  00011b5c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 22 .debug_line_str 0000006a  00000000  00000000  000124d0  2**0
+ 22 .debug_line_str 0000006a  00000000  00000000  0001252c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -475,49 +475,30 @@ int main(void)
  8000474:	0800100c 	.word	0x0800100c
 
 08000478 <ITM_SendChar>:
-/* ITM register addresses */
-#define ITM_STIMULUS_PORT0   	*((volatile uint32_t*) 0xE0000000 )
-#define ITM_TRACE_EN          	*((volatile uint32_t*) 0xE0000E00 )
-
-void ITM_SendChar(uint8_t ch)
-{
  8000478:	b480      	push	{r7}
  800047a:	b083      	sub	sp, #12
  800047c:	af00      	add	r7, sp, #0
  800047e:	4603      	mov	r3, r0
  8000480:	71fb      	strb	r3, [r7, #7]
-
-	//Enable TRCENA
-	DEMCR |= ( 1 << 24);
  8000482:	4b0f      	ldr	r3, [pc, #60]	@ (80004c0 <ITM_SendChar+0x48>)
  8000484:	681b      	ldr	r3, [r3, #0]
  8000486:	4a0e      	ldr	r2, [pc, #56]	@ (80004c0 <ITM_SendChar+0x48>)
  8000488:	f043 7380 	orr.w	r3, r3, #16777216	@ 0x1000000
  800048c:	6013      	str	r3, [r2, #0]
-
-	//enable stimulus port 0
-	ITM_TRACE_EN |= ( 1 << 0);
  800048e:	4b0d      	ldr	r3, [pc, #52]	@ (80004c4 <ITM_SendChar+0x4c>)
  8000490:	681b      	ldr	r3, [r3, #0]
  8000492:	4a0c      	ldr	r2, [pc, #48]	@ (80004c4 <ITM_SendChar+0x4c>)
  8000494:	f043 0301 	orr.w	r3, r3, #1
  8000498:	6013      	str	r3, [r2, #0]
-
-	// read FIFO status in bit [0]:
-	while(!(ITM_STIMULUS_PORT0 & 1));
  800049a:	bf00      	nop
  800049c:	f04f 4360 	mov.w	r3, #3758096384	@ 0xe0000000
  80004a0:	681b      	ldr	r3, [r3, #0]
  80004a2:	f003 0301 	and.w	r3, r3, #1
  80004a6:	2b00      	cmp	r3, #0
  80004a8:	d0f8      	beq.n	800049c <ITM_SendChar+0x24>
-
-	//Write to ITM stimulus port0
-	ITM_STIMULUS_PORT0 = ch;
  80004aa:	f04f 4260 	mov.w	r2, #3758096384	@ 0xe0000000
  80004ae:	79fb      	ldrb	r3, [r7, #7]
  80004b0:	6013      	str	r3, [r2, #0]
-}
  80004b2:	bf00      	nop
  80004b4:	370c      	adds	r7, #12
  80004b6:	46bd      	mov	sp, r7
@@ -528,27 +509,15 @@ void ITM_SendChar(uint8_t ch)
  80004c4:	e0000e00 	.word	0xe0000e00
 
 080004c8 <_read>:
-  _kill(status, -1);
-  while (1) {}    /* Make sure we hang here */
-}
-
-__attribute__((weak)) int _read(int file, char *ptr, int len)
-{
  80004c8:	b580      	push	{r7, lr}
  80004ca:	b086      	sub	sp, #24
  80004cc:	af00      	add	r7, sp, #0
  80004ce:	60f8      	str	r0, [r7, #12]
  80004d0:	60b9      	str	r1, [r7, #8]
  80004d2:	607a      	str	r2, [r7, #4]
-  (void)file;
-  int DataIdx;
-
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
  80004d4:	2300      	movs	r3, #0
  80004d6:	617b      	str	r3, [r7, #20]
  80004d8:	e00a      	b.n	80004f0 <_read+0x28>
-  {
-    *ptr++ = __io_getchar();
  80004da:	f3af 8000 	nop.w
  80004de:	4601      	mov	r1, r0
  80004e0:	68bb      	ldr	r3, [r7, #8]
@@ -556,7 +525,6 @@ __attribute__((weak)) int _read(int file, char *ptr, int len)
  80004e4:	60ba      	str	r2, [r7, #8]
  80004e6:	b2ca      	uxtb	r2, r1
  80004e8:	701a      	strb	r2, [r3, #0]
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
  80004ea:	697b      	ldr	r3, [r7, #20]
  80004ec:	3301      	adds	r3, #1
  80004ee:	617b      	str	r3, [r7, #20]
@@ -564,42 +532,28 @@ __attribute__((weak)) int _read(int file, char *ptr, int len)
  80004f2:	687b      	ldr	r3, [r7, #4]
  80004f4:	429a      	cmp	r2, r3
  80004f6:	dbf0      	blt.n	80004da <_read+0x12>
-  }
-
-  return len;
  80004f8:	687b      	ldr	r3, [r7, #4]
-}
  80004fa:	4618      	mov	r0, r3
  80004fc:	3718      	adds	r7, #24
  80004fe:	46bd      	mov	sp, r7
  8000500:	bd80      	pop	{r7, pc}
 
 08000502 <_write>:
-
-__attribute__((weak)) int _write(int file, char *ptr, int len)
-{
  8000502:	b580      	push	{r7, lr}
  8000504:	b086      	sub	sp, #24
  8000506:	af00      	add	r7, sp, #0
  8000508:	60f8      	str	r0, [r7, #12]
  800050a:	60b9      	str	r1, [r7, #8]
  800050c:	607a      	str	r2, [r7, #4]
-  (void)file;
-  int DataIdx;
-
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
  800050e:	2300      	movs	r3, #0
  8000510:	617b      	str	r3, [r7, #20]
  8000512:	e009      	b.n	8000528 <_write+0x26>
-  {
-	  ITM_SendChar(*ptr++);
  8000514:	68bb      	ldr	r3, [r7, #8]
  8000516:	1c5a      	adds	r2, r3, #1
  8000518:	60ba      	str	r2, [r7, #8]
  800051a:	781b      	ldrb	r3, [r3, #0]
  800051c:	4618      	mov	r0, r3
  800051e:	f7ff ffab 	bl	8000478 <ITM_SendChar>
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
  8000522:	697b      	ldr	r3, [r7, #20]
  8000524:	3301      	adds	r3, #1
  8000526:	617b      	str	r3, [r7, #20]
@@ -607,28 +561,18 @@ __attribute__((weak)) int _write(int file, char *ptr, int len)
  800052a:	687b      	ldr	r3, [r7, #4]
  800052c:	429a      	cmp	r2, r3
  800052e:	dbf1      	blt.n	8000514 <_write+0x12>
-    //__io_putchar(*ptr++);
-  }
-  return len;
  8000530:	687b      	ldr	r3, [r7, #4]
-}
  8000532:	4618      	mov	r0, r3
  8000534:	3718      	adds	r7, #24
  8000536:	46bd      	mov	sp, r7
  8000538:	bd80      	pop	{r7, pc}
 
 0800053a <_close>:
-
-int _close(int file)
-{
  800053a:	b480      	push	{r7}
  800053c:	b083      	sub	sp, #12
  800053e:	af00      	add	r7, sp, #0
  8000540:	6078      	str	r0, [r7, #4]
-  (void)file;
-  return -1;
  8000542:	f04f 33ff 	mov.w	r3, #4294967295
-}
  8000546:	4618      	mov	r0, r3
  8000548:	370c      	adds	r7, #12
  800054a:	46bd      	mov	sp, r7
@@ -636,23 +580,15 @@ int _close(int file)
  8000550:	4770      	bx	lr
 
 08000552 <_fstat>:
-
-
-int _fstat(int file, struct stat *st)
-{
  8000552:	b480      	push	{r7}
  8000554:	b083      	sub	sp, #12
  8000556:	af00      	add	r7, sp, #0
  8000558:	6078      	str	r0, [r7, #4]
  800055a:	6039      	str	r1, [r7, #0]
-  (void)file;
-  st->st_mode = S_IFCHR;
  800055c:	683b      	ldr	r3, [r7, #0]
  800055e:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
  8000562:	605a      	str	r2, [r3, #4]
-  return 0;
  8000564:	2300      	movs	r3, #0
-}
  8000566:	4618      	mov	r0, r3
  8000568:	370c      	adds	r7, #12
  800056a:	46bd      	mov	sp, r7
@@ -660,17 +596,11 @@ int _fstat(int file, struct stat *st)
  8000570:	4770      	bx	lr
 
 08000572 <_isatty>:
-
-int _isatty(int file)
-{
  8000572:	b480      	push	{r7}
  8000574:	b083      	sub	sp, #12
  8000576:	af00      	add	r7, sp, #0
  8000578:	6078      	str	r0, [r7, #4]
-  (void)file;
-  return 1;
  800057a:	2301      	movs	r3, #1
-}
  800057c:	4618      	mov	r0, r3
  800057e:	370c      	adds	r7, #12
  8000580:	46bd      	mov	sp, r7
@@ -678,21 +608,13 @@ int _isatty(int file)
  8000586:	4770      	bx	lr
 
 08000588 <_lseek>:
-
-int _lseek(int file, int ptr, int dir)
-{
  8000588:	b480      	push	{r7}
  800058a:	b085      	sub	sp, #20
  800058c:	af00      	add	r7, sp, #0
  800058e:	60f8      	str	r0, [r7, #12]
  8000590:	60b9      	str	r1, [r7, #8]
  8000592:	607a      	str	r2, [r7, #4]
-  (void)file;
-  (void)ptr;
-  (void)dir;
-  return 0;
  8000594:	2300      	movs	r3, #0
-}
  8000596:	4618      	mov	r0, r3
  8000598:	3714      	adds	r7, #20
  800059a:	46bd      	mov	sp, r7
@@ -701,44 +623,23 @@ int _lseek(int file, int ptr, int dir)
 	...
 
 080005a4 <_sbrk>:
- *
- * @param incr Memory size
- * @return Pointer to allocated memory
- */
-void *_sbrk(ptrdiff_t incr)
-{
  80005a4:	b580      	push	{r7, lr}
  80005a6:	b086      	sub	sp, #24
  80005a8:	af00      	add	r7, sp, #0
  80005aa:	6078      	str	r0, [r7, #4]
-  extern uint8_t _end; /* Symbol defined in the linker script */
-  extern uint8_t _estack; /* Symbol defined in the linker script */
-  extern uint32_t _Min_Stack_Size; /* Symbol defined in the linker script */
-  const uint32_t stack_limit = (uint32_t)&_estack - (uint32_t)&_Min_Stack_Size;
  80005ac:	4a14      	ldr	r2, [pc, #80]	@ (8000600 <_sbrk+0x5c>)
  80005ae:	4b15      	ldr	r3, [pc, #84]	@ (8000604 <_sbrk+0x60>)
  80005b0:	1ad3      	subs	r3, r2, r3
  80005b2:	617b      	str	r3, [r7, #20]
-  const uint8_t *max_heap = (uint8_t *)stack_limit;
  80005b4:	697b      	ldr	r3, [r7, #20]
  80005b6:	613b      	str	r3, [r7, #16]
-  uint8_t *prev_heap_end;
-
-  /* Initialize heap end at first call */
-  if (NULL == __sbrk_heap_end)
  80005b8:	4b13      	ldr	r3, [pc, #76]	@ (8000608 <_sbrk+0x64>)
  80005ba:	681b      	ldr	r3, [r3, #0]
  80005bc:	2b00      	cmp	r3, #0
  80005be:	d102      	bne.n	80005c6 <_sbrk+0x22>
-  {
-    __sbrk_heap_end = &_end;
  80005c0:	4b11      	ldr	r3, [pc, #68]	@ (8000608 <_sbrk+0x64>)
  80005c2:	4a12      	ldr	r2, [pc, #72]	@ (800060c <_sbrk+0x68>)
  80005c4:	601a      	str	r2, [r3, #0]
-  }
-
-  /* Protect heap from growing into the reserved MSP stack */
-  if (__sbrk_heap_end + incr > max_heap)
  80005c6:	4b10      	ldr	r3, [pc, #64]	@ (8000608 <_sbrk+0x64>)
  80005c8:	681a      	ldr	r2, [r3, #0]
  80005ca:	687b      	ldr	r3, [r7, #4]
@@ -746,32 +647,22 @@ void *_sbrk(ptrdiff_t incr)
  80005ce:	693a      	ldr	r2, [r7, #16]
  80005d0:	429a      	cmp	r2, r3
  80005d2:	d207      	bcs.n	80005e4 <_sbrk+0x40>
-  {
-    errno = ENOMEM;
  80005d4:	f000 fa8c 	bl	8000af0 <__errno>
  80005d8:	4603      	mov	r3, r0
  80005da:	220c      	movs	r2, #12
  80005dc:	601a      	str	r2, [r3, #0]
-    return (void *)-1;
  80005de:	f04f 33ff 	mov.w	r3, #4294967295
  80005e2:	e009      	b.n	80005f8 <_sbrk+0x54>
-  }
-
-  prev_heap_end = __sbrk_heap_end;
  80005e4:	4b08      	ldr	r3, [pc, #32]	@ (8000608 <_sbrk+0x64>)
  80005e6:	681b      	ldr	r3, [r3, #0]
  80005e8:	60fb      	str	r3, [r7, #12]
-  __sbrk_heap_end += incr;
  80005ea:	4b07      	ldr	r3, [pc, #28]	@ (8000608 <_sbrk+0x64>)
  80005ec:	681a      	ldr	r2, [r3, #0]
  80005ee:	687b      	ldr	r3, [r7, #4]
  80005f0:	4413      	add	r3, r2
  80005f2:	4a05      	ldr	r2, [pc, #20]	@ (8000608 <_sbrk+0x64>)
  80005f4:	6013      	str	r3, [r2, #0]
-
-  return (void *)prev_heap_end;
  80005f6:	68fb      	ldr	r3, [r7, #12]
-}
  80005f8:	4618      	mov	r0, r3
  80005fa:	3718      	adds	r7, #24
  80005fc:	46bd      	mov	sp, r7
@@ -782,111 +673,49 @@ void *_sbrk(ptrdiff_t incr)
  800060c:	200001c8 	.word	0x200001c8
 
 08000610 <Reset_Handler>:
-
-  .section .text.Reset_Handler
-  .weak Reset_Handler
-  .type Reset_Handler, %function
-Reset_Handler:
-  ldr   r0, =_estack
  8000610:	480d      	ldr	r0, [pc, #52]	@ (8000648 <LoopForever+0x2>)
-  mov   sp, r0          /* set stack pointer */
  8000612:	4685      	mov	sp, r0
-/* Call the clock system initialization function.*/
-  bl  SystemInit
  8000614:	f3af 8000 	nop.w
-
-/* Copy the data segment initializers from flash to SRAM */
-  ldr r0, =_sdata
  8000618:	480c      	ldr	r0, [pc, #48]	@ (800064c <LoopForever+0x6>)
-  ldr r1, =_edata
  800061a:	490d      	ldr	r1, [pc, #52]	@ (8000650 <LoopForever+0xa>)
-  ldr r2, =_sidata
  800061c:	4a0d      	ldr	r2, [pc, #52]	@ (8000654 <LoopForever+0xe>)
-  movs r3, #0
  800061e:	2300      	movs	r3, #0
-  b LoopCopyDataInit
  8000620:	e002      	b.n	8000628 <LoopCopyDataInit>
 
 08000622 <CopyDataInit>:
-
-CopyDataInit:
-  ldr r4, [r2, r3]
  8000622:	58d4      	ldr	r4, [r2, r3]
-  str r4, [r0, r3]
  8000624:	50c4      	str	r4, [r0, r3]
-  adds r3, r3, #4
  8000626:	3304      	adds	r3, #4
 
 08000628 <LoopCopyDataInit>:
-
-LoopCopyDataInit:
-  adds r4, r0, r3
  8000628:	18c4      	adds	r4, r0, r3
-  cmp r4, r1
  800062a:	428c      	cmp	r4, r1
-  bcc CopyDataInit
  800062c:	d3f9      	bcc.n	8000622 <CopyDataInit>
-
-/* Zero fill the bss segment. */
-  ldr r2, =_sbss
  800062e:	4a0a      	ldr	r2, [pc, #40]	@ (8000658 <LoopForever+0x12>)
-  ldr r4, =_ebss
  8000630:	4c0a      	ldr	r4, [pc, #40]	@ (800065c <LoopForever+0x16>)
-  movs r3, #0
  8000632:	2300      	movs	r3, #0
-  b LoopFillZerobss
  8000634:	e001      	b.n	800063a <LoopFillZerobss>
 
 08000636 <FillZerobss>:
-
-FillZerobss:
-  str  r3, [r2]
  8000636:	6013      	str	r3, [r2, #0]
-  adds r2, r2, #4
  8000638:	3204      	adds	r2, #4
 
 0800063a <LoopFillZerobss>:
-
-LoopFillZerobss:
-  cmp r2, r4
  800063a:	42a2      	cmp	r2, r4
-  bcc FillZerobss
  800063c:	d3fb      	bcc.n	8000636 <FillZerobss>
-
-
-/* Call static constructors */
-  bl __libc_init_array
  800063e:	f000 fa5d 	bl	8000afc <__libc_init_array>
-/* Call the application's entry point.*/
-
-  bl main
  8000642:	f7ff fdd7 	bl	80001f4 <main>
 
 08000646 <LoopForever>:
-
-LoopForever:
-  b LoopForever
  8000646:	e7fe      	b.n	8000646 <LoopForever>
-  ldr   r0, =_estack
  8000648:	20020000 	.word	0x20020000
-  ldr r0, =_sdata
  800064c:	20000000 	.word	0x20000000
-  ldr r1, =_edata
  8000650:	2000005c 	.word	0x2000005c
-  ldr r2, =_sidata
  8000654:	08001018 	.word	0x08001018
-  ldr r2, =_sbss
  8000658:	2000005c 	.word	0x2000005c
-  ldr r4, =_ebss
  800065c:	200001c8 	.word	0x200001c8
 
 08000660 <ADC_IRQHandler>:
- * @retval : None
-*/
-  .section .text.Default_Handler,"ax",%progbits
-Default_Handler:
-Infinite_Loop:
-  b Infinite_Loop
  8000660:	e7fe      	b.n	8000660 <ADC_IRQHandler>
 	...
 
