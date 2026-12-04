@@ -59,7 +59,7 @@ A collaborative academic project involving a PIC18F45K22, ESP32-CAM, stepper mot
 
 The repository contains project firmware. Project documentation will be expanded to explain the system architecture, implementation, testing, and individual contributions.
 
-**Status:** Academic group project. Individual contributions should be read alongside the project documentation.
+**Status:** Academic group project Lead.
 
 [Browse the project source](My_Workspace/Projects/Automatic%20Sorting%20System/ELNC6012PROJECT/)
 
