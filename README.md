@@ -1,96 +1,102 @@
-## My_Embedded_Projects
-My Personal research
-# 👋 Hi, I'm AnanthaKrishnan (aka: Ananthu RG)
+# Embedded Systems & Electronics Engineering
 
-### Embedded Systems Engineer | Firmware Development | STM32 | Embedded C
+I work at the intersection of electronics and firmware, with interests in microcontroller development, power electronics, circuit design, and hardware debugging.
 
-I'm passionate about embedded systems, electronics, and the intersection of hardware and software. I enjoy understanding how things work at the hardware level and bringing electronic systems to life through firmware development.
+My background includes Electrical and Electronics Engineering and postgraduate study in Electronics and Embedded Systems Development. I use this repository to document practical projects, development experiments, and the engineering concepts I am learning and applying.
 
-With an academic background in Electrical and Electronics Engineering and postgraduate education in Electronics and Embedded Systems Development, I'm continuously working on strengthening my embedded engineering skills through hands-on projects, experimentation, and continuous learning.
-
-This repository is where I document my journey, share my projects, and explore the world of embedded systems — from low-level microcontroller programming to peripheral driver development.
+The repository is an evolving record of my work: designs, source code, implementation notes, debugging, and improvements.
 
 ---
 
-## 🚀 What I'm Currently Working On
+## Areas of Interest
 
-I'm currently focusing on **STM32 microcontroller programming and peripheral driver development**, with an emphasis on understanding the hardware architecture rather than relying entirely on high-level libraries.
+- Embedded firmware development using C
+- STM32 and ARM Cortex-M microcontrollers
+- Peripheral drivers and register-level programming
+- Electronics design and PCB development
+- Power electronics and control systems
+- Hardware bring-up, testing, and troubleshooting
+- Communication interfaces: UART, SPI, and I2C
 
-My current learning and development areas include:
+## Projects
 
-- Register-level programming using Embedded C.
-- STM32 microcontroller architecture and ARM Cortex-M processors.
-- GPIO configuration and peripheral clock management.
-- Interrupt handling and EXTI configuration.
-- USART, SPI, and I2C communication protocols.
-- Timer configuration and PWM generation.
-- Developing peripheral drivers from scratch.
-- Understanding memory-mapped registers, bit manipulation, and hardware interfaces.
+### 1. STM32 Peripheral Driver Development
 
-I'm working with STM32 Nucleo and STM32F4 development boards to build, test, and validate my implementations on real hardware.
+**Focus:** Low-level embedded firmware and microcontroller peripherals
 
-## 🛠️ Technical Skills & Tools
+Development work using STM32F4 hardware and STM32CubeIDE, with an emphasis on understanding peripheral registers and building reusable driver code.
 
-| Category | Technologies |
+Topics explored include:
+- GPIO configuration and peripheral clock control
+- Register-level programming and bit manipulation
+- External interrupts and NVIC concepts
+- UART, SPI, and I2C peripheral interfaces
+- Timers and PWM
+
+**Status:** Ongoing development and hardware validation.
+
+[Browse the STM32 driver source](My_Workspace/Target/STM32F4xx_driver/)
+
+### 2. LM317 Voltage Regulator Design
+
+**Focus:** Analog electronics, schematic capture, and PCB design
+
+A regulator design exercise targeting a 12 V input and 3.3 V output at 100 mA. The project includes the KiCad design files and supporting calculations.
+
+- Schematic capture in KiCad
+- PCB layout development
+- Component and design calculations
+
+**Status:** Design work. Fabrication and hardware test status will be documented if/when completed.
+
+[View the KiCad schematic](My_Workspace/Hardware%20designs/LM317%20Voltage%20regulator/PCB%20Designs/LM317L/LM317L.kicad_sch)
+
+### 3. Automatic Sorting System
+
+**Focus:** Microcontroller-based system integration
+
+A collaborative academic project involving a PIC18F45K22, ESP32-CAM, stepper motors, an IR sensor, and an LCD as part of an automated sorting system.
+
+The repository contains project firmware. Project documentation will be expanded to explain the system architecture, implementation, testing, and individual contributions.
+
+**Status:** Academic group project. Individual contributions should be read alongside the project documentation.
+
+[Browse the project source](My_Workspace/Projects/Automatic%20Sorting%20System/ELNC6012PROJECT/)
+
+---
+
+## Tools & Technologies
+
+| Area | Tools / Technologies |
 |---|---|
-| Programming | Embedded C, C++, Python |
-| Microcontrollers | STM32, ARM Cortex-M |
-| Development | STM32CubeIDE |
-| Communication Protocols | UART, SPI, I2C |
-| Hardware | Microcontroller peripherals, sensors, electronic circuits |
-| Debugging | Oscilloscope, Digital Multimeter, Logic Probe |
-| Version Control | Git, GitHub |
-| Operating Systems | Linux (Basic) |
+| Embedded programming | C; developing C++ |
+| Microcontrollers | STM32F4, PIC18F45K22, ESP32-CAM |
+| IDEs and development | STM32CubeIDE |
+| Hardware design | KiCad |
+| Interfaces studied / used | UART, SPI, I2C |
+| Test and debug equipment | Digital multimeter, oscilloscope, logic probe |
+| Version control | Git, GitHub |
 
-*This section reflects my current experience and ongoing learning.*
+This list distinguishes hands-on work from technologies I am currently learning. Project pages provide the context for specific tools and implementations.
 
-## 📂 Embedded Systems Projects
+## Engineering Practice
 
-This repository will contain my hands-on implementations, experiments, and projects related to embedded firmware and hardware development.
+I approach engineering by connecting the design, firmware, and physical behaviour of a system:
 
-Some of the areas I'm exploring include:
+1. Understand the requirements and relevant device documentation.
+2. Break the system into hardware and firmware functions.
+3. Implement and review the circuit or embedded code.
+4. Bring up the hardware and test it methodically.
+5. Investigate faults, record observations, and improve the implementation.
 
-- **STM32 Peripheral Drivers:** Developing low-level drivers for microcontroller peripherals.
-- **GPIO & Interrupts:** Configuring GPIO pins, external interrupts, and NVIC.
-- **Communication Interfaces:** Implementing UART, SPI, and I2C communication.
-- **Timer & PWM Applications:** Exploring timers, counters, and PWM-based control.
-- **Embedded Hardware Projects:** Building practical applications involving microcontrollers and electronic components.
+## Ongoing Development
 
-More projects and detailed documentation will be added as development progresses.
+I continue to build my skills through practical experiments in embedded C, STM32 peripheral development, electronics design, and hardware debugging. New work will be added with design files, implementation notes, and test evidence where available.
 
-## 🎯 My Engineering Approach
+## Contact
 
-I believe that becoming a good embedded engineer requires more than writing code. It requires understanding what happens underneath the code.
-
-My approach is to:
-
-- Understand the microcontroller architecture and reference manuals.
-- Work directly with hardware registers whenever possible.
-- Develop reusable and modular peripheral drivers.
-- Test implementations on physical development boards.
-- Debug hardware and firmware issues systematically.
-- Document my learning and continuously improve my implementations.
-
-## 🌱 My Goal
-
-My goal is to grow into a skilled **Embedded Systems / Firmware Engineer**, contributing to the development of reliable, efficient, and real-world embedded products.
-
-I'm particularly interested in opportunities involving:
-
-- Embedded Firmware Development
-- STM32 and ARM-based Microcontrollers
-- Hardware–Software Integration
-- IoT and Connected Devices
-- Electronics and Product Development
-
-I'm always interested in connecting with embedded engineers, hardware developers, and professionals working on innovative technologies.
+- GitHub: [@Ananthurg](https://github.com/Ananthurg)
 
 ---
 
-### 🤝 Let's Connect
-
-I'm always open to learning, collaborating, and discussing embedded systems and engineering opportunities.
-
-**Thanks for visiting my repository!**
-
-*Learn. Build. Debug. Improve. Repeat.* 🚀
+*An evolving collection of engineering projects, experiments, and lessons learned.*
